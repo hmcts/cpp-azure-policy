@@ -1,0 +1,48 @@
+{
+  "id": "/subscriptions/e6b5053b-4c38-4475-a835-a025aeb3d8c7/providers/Microsoft.Authorization/policyAssignments/Naming_Convention",
+  "name": "Naming_Convention",
+  "properties": {
+    "description": "Policy to check resource names follow the Crime tenants naming convention",
+    "displayName": "CPP Naming Convention Policy - (nonlive)",
+    "enforcementMode": "Default",
+    "metadata": {
+      "assignedBy": "github.com/hmcts/cpp-azure-policy"
+    },
+    "nonComplianceMessages": [
+      {
+        "message": "Resource name doesn't follow the Crime tenants naming convention <resource-type>-<layer[stack]>-<role>-<instance>, e.g. pgsql-dev01-hearing-01 (compact for storage/ACR: stdev01hearing01). Non-live layer codes: ste##, dev##, sit01, nft01, mdv, nl. See https://github.com/hmcts/cpp-azure-policy/blob/master/policies/naming_convention/README.md"
+      }
+    ],
+    "notScopes": [],
+    "parameters": {
+      "allowedScopes": {
+        "value": [
+          "ste",
+          "dev",
+          "sit",
+          "sit01",
+          "nft",
+          "nft01",
+          "mdv",
+          "nl"
+        ]
+      },
+      "effect": {
+        "value": "Audit"
+      },
+      "multiStackLayers": {
+        "value": [
+          "ste",
+          "dev"
+        ]
+      }
+    },
+    "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/e2995d11-9947-4e78-9de6-d44e0603518e/providers/Microsoft.Authorization/policyDefinitions/CppResourceNamingConventionPolicy",
+    "scope": "/subscriptions/e6b5053b-4c38-4475-a835-a025aeb3d8c7"
+  },
+  "sku": {
+    "name": "A0",
+    "tier": "Free"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}

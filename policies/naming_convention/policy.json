@@ -1,0 +1,848 @@
+{
+  "id": "/providers/Microsoft.Management/managementGroups/e2995d11-9947-4e78-9de6-d44e0603518e/providers/Microsoft.Authorization/policyDefinitions/CppResourceNamingConventionPolicy",
+  "name": "CppResourceNamingConventionPolicy",
+  "properties": {
+    "description": "Enforces the Crime tenants naming convention (NamingStandardVersion 1.0): <resource-type>-<layer[stack]>-<role>-<instance>, e.g. pgsql-dev01-hearing-01, plus the compact, parent-relative and uniqueness-suffix formats.",
+    "displayName": "CPP Resource Naming Convention Policy",
+    "metadata": {
+      "category": "General",
+      "version": "1.0.0"
+    },
+    "mode": "All",
+    "parameters": {
+      "allowedRoles": {
+        "defaultValue": [],
+        "metadata": {
+          "description": "Approved role codes from the role register. Leave empty to allow any role that meets the format rules.",
+          "displayName": "Approved roles"
+        },
+        "type": "Array"
+      },
+      "allowedScopes": {
+        "defaultValue": [
+          "ste",
+          "dev",
+          "sit",
+          "sit01",
+          "nft",
+          "nft01",
+          "mdv",
+          "nl",
+          "prp",
+          "prp01",
+          "prd",
+          "prd01",
+          "prx",
+          "prx01",
+          "mpd",
+          "lv"
+        ],
+        "metadata": {
+          "description": "Approved layer codes and allocated stack IDs from the central register (e.g. dev, sit01, mdv, nl).",
+          "displayName": "Approved layer/stack codes"
+        },
+        "type": "Array"
+      },
+      "effect": {
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "description": "Audit reports non-compliant names; Deny blocks create and update requests with non-compliant names.",
+          "displayName": "Effect"
+        },
+        "type": "String"
+      },
+      "excludedResourceGroupPatterns": {
+        "defaultValue": [
+          "NetworkWatcherRG",
+          "cloud-shell-storage-*",
+          "DefaultResourceGroup-*",
+          "AzureBackupRG*",
+          "MC_*",
+          "databricks-rg-*"
+        ],
+        "metadata": {
+          "description": "Resource groups with Azure-generated names (approved exceptions). The group and everything in it are excluded. Supports 'like' wildcards.",
+          "displayName": "Azure-generated resource group patterns"
+        },
+        "type": "Array"
+      },
+      "managedResourceGroupPatterns": {
+        "defaultValue": [
+          "rg-*-aksnode-*"
+        ],
+        "metadata": {
+          "description": "Custom-named service-managed resource groups. Their contents are named by the service and excluded; the group name itself is still checked.",
+          "displayName": "Service-managed resource group patterns"
+        },
+        "type": "Array"
+      },
+      "multiStackLayers": {
+        "defaultValue": [
+          "ste",
+          "dev"
+        ],
+        "metadata": {
+          "description": "Layers whose stacks are allocated as <layer>01-<layer>99 (e.g. ste, dev).",
+          "displayName": "Layers with numbered stacks"
+        },
+        "type": "Array"
+      },
+      "namingRules": {
+        "defaultValue": [
+          {
+            "abbreviations": [
+              "rg"
+            ],
+            "type": "Microsoft.Resources/subscriptions/resourceGroups",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "vnet"
+            ],
+            "type": "Microsoft.Network/virtualNetworks",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "snet"
+            ],
+            "type": "Microsoft.Network/virtualNetworks/subnets",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "nsg"
+            ],
+            "type": "Microsoft.Network/networkSecurityGroups",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "rt"
+            ],
+            "type": "Microsoft.Network/routeTables",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "pip"
+            ],
+            "type": "Microsoft.Network/publicIPAddresses",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "nic"
+            ],
+            "type": "Microsoft.Network/networkInterfaces",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "lbi",
+              "lbe"
+            ],
+            "type": "Microsoft.Network/loadBalancers",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "agw"
+            ],
+            "type": "Microsoft.Network/applicationGateways",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "pep"
+            ],
+            "type": "Microsoft.Network/privateEndpoints",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "afw"
+            ],
+            "type": "Microsoft.Network/azureFirewalls",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "bas"
+            ],
+            "type": "Microsoft.Network/bastionHosts",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "ng"
+            ],
+            "type": "Microsoft.Network/natGateways",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "vgw"
+            ],
+            "type": "Microsoft.Network/virtualNetworkGateways",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "lgw"
+            ],
+            "type": "Microsoft.Network/localNetworkGateways",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "con"
+            ],
+            "type": "Microsoft.Network/connections",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "dnspr"
+            ],
+            "type": "Microsoft.Network/dnsResolvers",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "vm"
+            ],
+            "type": "Microsoft.Compute/virtualMachines",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "vmss"
+            ],
+            "type": "Microsoft.Compute/virtualMachineScaleSets",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "disk",
+              "osdisk"
+            ],
+            "type": "Microsoft.Compute/disks",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "avail"
+            ],
+            "type": "Microsoft.Compute/availabilitySets",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "aks"
+            ],
+            "type": "Microsoft.ContainerService/managedClusters",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "ca"
+            ],
+            "type": "Microsoft.App/containerApps",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "kv"
+            ],
+            "type": "Microsoft.KeyVault/vaults",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "kvmhsm"
+            ],
+            "type": "Microsoft.KeyVault/managedHSMs",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "pgsql"
+            ],
+            "type": "Microsoft.DBforPostgreSQL/flexibleServers",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "sql"
+            ],
+            "type": "Microsoft.Sql/servers",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "sqldb"
+            ],
+            "type": "Microsoft.Sql/servers/databases",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "cosmos"
+            ],
+            "type": "Microsoft.DocumentDB/databaseAccounts",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "redis"
+            ],
+            "type": "Microsoft.Cache/Redis",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "sbns"
+            ],
+            "type": "Microsoft.ServiceBus/namespaces",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "evhns"
+            ],
+            "type": "Microsoft.EventHub/namespaces",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "share"
+            ],
+            "type": "Microsoft.Storage/storageAccounts/fileServices/shares",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "asp"
+            ],
+            "type": "Microsoft.Web/serverFarms",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "app",
+              "func"
+            ],
+            "type": "Microsoft.Web/sites",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "appcs"
+            ],
+            "type": "Microsoft.AppConfiguration/configurationStores",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "apim"
+            ],
+            "type": "Microsoft.ApiManagement/service",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "appi"
+            ],
+            "type": "Microsoft.Insights/components",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "dcr"
+            ],
+            "type": "Microsoft.Insights/dataCollectionRules",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "ag"
+            ],
+            "type": "Microsoft.Insights/actionGroups",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "log"
+            ],
+            "type": "Microsoft.OperationalInsights/workspaces",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "amg"
+            ],
+            "type": "Microsoft.Dashboard/grafana",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "id"
+            ],
+            "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "aa"
+            ],
+            "type": "Microsoft.Automation/automationAccounts",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "rsv"
+            ],
+            "type": "Microsoft.RecoveryServices/vaults",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "bvault"
+            ],
+            "type": "Microsoft.DataProtection/backupVaults",
+            "uniqueSuffix": false
+          },
+          {
+            "abbreviations": [
+              "oai",
+              "ais"
+            ],
+            "type": "Microsoft.CognitiveServices/accounts",
+            "uniqueSuffix": true
+          },
+          {
+            "abbreviations": [
+              "srch"
+            ],
+            "type": "Microsoft.Search/searchServices",
+            "uniqueSuffix": true
+          }
+        ],
+        "metadata": {
+          "description": "Resource types using <abbreviation>-<layer[stack]>-<role>-<instance>, their approved abbreviation(s), and whether the globally-unique suffix (-xxx) is allowed.",
+          "displayName": "Standard format resource types"
+        },
+        "type": "Array"
+      },
+      "reservedSubnetNames": {
+        "defaultValue": [
+          "AzureBastionSubnet",
+          "AzureFirewallSubnet",
+          "AzureFirewallManagementSubnet",
+          "GatewaySubnet",
+          "RouteServerSubnet"
+        ],
+        "metadata": {
+          "description": "Subnet names required by Azure services.",
+          "displayName": "Azure-mandated subnet names"
+        },
+        "type": "Array"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "count": {
+                  "name": "rule",
+                  "value": "[parameters('namingRules')]",
+                  "where": {
+                    "equals": "[current('rule').type]",
+                    "field": "type"
+                  }
+                },
+                "greater": 0
+              },
+              {
+                "field": "type",
+                "in": [
+                  "Microsoft.Storage/storageAccounts",
+                  "Microsoft.ContainerRegistry/registries",
+                  "Microsoft.Batch/batchAccounts",
+                  "Microsoft.Kusto/clusters",
+                  "Microsoft.AnalysisServices/servers",
+                  "Microsoft.Compute/galleries"
+                ]
+              },
+              {
+                "equals": "Microsoft.ContainerService/managedClusters/agentPools",
+                "field": "type"
+              }
+            ]
+          },
+          {
+            "count": {
+              "name": "rgPattern",
+              "value": "[parameters('excludedResourceGroupPatterns')]",
+              "where": {
+                "like": "[current('rgPattern')]",
+                "value": "[if(equals(field('type'), 'Microsoft.Resources/subscriptions/resourceGroups'), field('name'), resourceGroup().name)]"
+              }
+            },
+            "equals": 0
+          },
+          {
+            "count": {
+              "name": "managedRgPattern",
+              "value": "[parameters('managedResourceGroupPatterns')]",
+              "where": {
+                "like": "[current('managedRgPattern')]",
+                "value": "[if(equals(field('type'), 'Microsoft.Resources/subscriptions/resourceGroups'), '', resourceGroup().name)]"
+              }
+            },
+            "equals": 0
+          },
+          {
+            "anyOf": [
+              {
+                "field": "type",
+                "notEquals": "Microsoft.Network/virtualNetworks/subnets"
+              },
+              {
+                "field": "name",
+                "notIn": "[parameters('reservedSubnetNames')]"
+              }
+            ]
+          },
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "equals": true,
+                      "value": "[equals(field('name'), toLower(field('name')))]"
+                    },
+                    {
+                      "count": {
+                        "name": "rule",
+                        "value": "[parameters('namingRules')]",
+                        "where": {
+                          "allOf": [
+                            {
+                              "equals": "[current('rule').type]",
+                              "field": "type"
+                            },
+                            {
+                              "in": "[current('rule').abbreviations]",
+                              "value": "[first(split(field('name'), '-'))]"
+                            }
+                          ]
+                        }
+                      },
+                      "greater": 0
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "equals": 4,
+                          "value": "[length(split(field('name'), '-'))]"
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "equals": 5,
+                              "value": "[length(split(field('name'), '-'))]"
+                            },
+                            {
+                              "count": {
+                                "name": "rule",
+                                "value": "[parameters('namingRules')]",
+                                "where": {
+                                  "allOf": [
+                                    {
+                                      "equals": "[current('rule').type]",
+                                      "field": "type"
+                                    },
+                                    {
+                                      "equals": true,
+                                      "value": "[current('rule').uniqueSuffix]"
+                                    }
+                                  ]
+                                }
+                              },
+                              "greater": 0
+                            },
+                            {
+                              "equals": true,
+                              "value": "[if(equals(length(if(equals(length(split(field('name'), '-')), 5), split(field('name'), '-')[4], '')), 3), and(contains('abcdefghijklmnopqrstuvwxyz0123456789', substring(if(equals(length(split(field('name'), '-')), 5), split(field('name'), '-')[4], ''), 0, 1)), contains('abcdefghijklmnopqrstuvwxyz0123456789', substring(if(equals(length(split(field('name'), '-')), 5), split(field('name'), '-')[4], ''), 1, 1)), contains('abcdefghijklmnopqrstuvwxyz0123456789', substring(if(equals(length(split(field('name'), '-')), 5), split(field('name'), '-')[4], ''), 2, 1))), false())]"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "in": "[parameters('allowedScopes')]",
+                          "value": "[if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')]"
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "in": "[parameters('multiStackLayers')]",
+                              "value": "[if(greater(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')), 2), take(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], ''), sub(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')), 2)), '')]"
+                            },
+                            {
+                              "match": "##",
+                              "value": "[if(greater(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')), 2), skip(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], ''), sub(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')), 2)), '')]"
+                            },
+                            {
+                              "notEquals": "00",
+                              "value": "[if(greater(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')), 2), skip(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], ''), sub(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[1], '')), 2)), '')]"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "greaterOrEquals": 1,
+                      "value": "[length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[2], ''))]"
+                    },
+                    {
+                      "lessOrEquals": 8,
+                      "value": "[length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[2], ''))]"
+                    },
+                    {
+                      "match": "?",
+                      "value": "[take(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[2], ''), 1)]"
+                    },
+                    {
+                      "count": {
+                        "name": "i",
+                        "value": "[range(0, min(length(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[2], '')), 8))]",
+                        "where": {
+                          "notIn": [
+                            "a",
+                            "b",
+                            "c",
+                            "d",
+                            "e",
+                            "f",
+                            "g",
+                            "h",
+                            "i",
+                            "j",
+                            "k",
+                            "l",
+                            "m",
+                            "n",
+                            "o",
+                            "p",
+                            "q",
+                            "r",
+                            "s",
+                            "t",
+                            "u",
+                            "v",
+                            "w",
+                            "x",
+                            "y",
+                            "z",
+                            "0",
+                            "1",
+                            "2",
+                            "3",
+                            "4",
+                            "5",
+                            "6",
+                            "7",
+                            "8",
+                            "9"
+                          ],
+                          "value": "[substring(if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[2], ''), current('i'), 1)]"
+                        }
+                      },
+                      "equals": 0
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "equals": 0,
+                          "value": "[length(parameters('allowedRoles'))]"
+                        },
+                        {
+                          "in": "[parameters('allowedRoles')]",
+                          "value": "[if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[2], '')]"
+                        }
+                      ]
+                    },
+                    {
+                      "match": "##",
+                      "value": "[if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[3], '')]"
+                    },
+                    {
+                      "notEquals": "00",
+                      "value": "[if(or(equals(length(split(field('name'), '-')), 4), equals(length(split(field('name'), '-')), 5)), split(field('name'), '-')[3], '')]"
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "field": "type",
+                      "in": [
+                        "Microsoft.Storage/storageAccounts",
+                        "Microsoft.ContainerRegistry/registries",
+                        "Microsoft.Batch/batchAccounts",
+                        "Microsoft.Kusto/clusters",
+                        "Microsoft.AnalysisServices/servers",
+                        "Microsoft.Compute/galleries"
+                      ]
+                    },
+                    {
+                      "equals": true,
+                      "value": "[equals(field('name'), toLower(field('name')))]"
+                    },
+                    {
+                      "field": "name",
+                      "notContains": "-"
+                    },
+                    {
+                      "field": "name",
+                      "notContains": "."
+                    },
+                    {
+                      "field": "name",
+                      "notContains": "_"
+                    },
+                    {
+                      "equals": "[if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', ''))))))]",
+                      "value": "[take(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', ''))))))))]"
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "count": {
+                            "name": "scope",
+                            "value": "[parameters('allowedScopes')]",
+                            "where": {
+                              "allOf": [
+                                {
+                                  "equals": "[current('scope')]",
+                                  "value": "[take(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', '')))))))), length(current('scope')))]"
+                                },
+                                {
+                                  "match": "?",
+                                  "value": "[take(skip(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', '')))))))), length(current('scope'))), 1)]"
+                                },
+                                {
+                                  "greaterOrEquals": 3,
+                                  "value": "[sub(length(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', ''))))))))), length(current('scope')))]"
+                                },
+                                {
+                                  "lessOrEquals": 13,
+                                  "value": "[sub(length(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', ''))))))))), length(current('scope')))]"
+                                }
+                              ]
+                            }
+                          },
+                          "greater": 0
+                        },
+                        {
+                          "count": {
+                            "name": "layer",
+                            "value": "[parameters('multiStackLayers')]",
+                            "where": {
+                              "allOf": [
+                                {
+                                  "match": "[concat(current('layer'), '##')]",
+                                  "value": "[take(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', '')))))))), add(length(current('layer')), 2))]"
+                                },
+                                {
+                                  "notEquals": "[concat(current('layer'), '00')]",
+                                  "value": "[take(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', '')))))))), add(length(current('layer')), 2))]"
+                                },
+                                {
+                                  "match": "?",
+                                  "value": "[take(skip(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', '')))))))), add(length(current('layer')), 2)), 1)]"
+                                },
+                                {
+                                  "greaterOrEquals": 3,
+                                  "value": "[sub(length(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', ''))))))))), add(length(current('layer')), 2))]"
+                                },
+                                {
+                                  "lessOrEquals": 13,
+                                  "value": "[sub(length(skip(field('name'), length(if(equals(toLower(field('type')), 'microsoft.storage/storageaccounts'), 'st', if(equals(toLower(field('type')), 'microsoft.containerregistry/registries'), 'cr', if(equals(toLower(field('type')), 'microsoft.batch/batchaccounts'), 'ba', if(equals(toLower(field('type')), 'microsoft.kusto/clusters'), 'dec', if(equals(toLower(field('type')), 'microsoft.analysisservices/servers'), 'as', if(equals(toLower(field('type')), 'microsoft.compute/galleries'), 'gal', ''))))))))), add(length(current('layer')), 2))]"
+                                }
+                              ]
+                            }
+                          },
+                          "greater": 0
+                        }
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "match": "##",
+                          "value": "[skip(field('name'), sub(length(field('name')), 2))]"
+                        },
+                        {
+                          "match": "##",
+                          "value": "[take(skip(field('name'), sub(length(field('name')), 5)), 2)]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "equals": "Microsoft.ContainerService/managedClusters/agentPools",
+                      "field": "type"
+                    },
+                    {
+                      "equals": true,
+                      "value": "[equals(field('name'), toLower(field('name')))]"
+                    },
+                    {
+                      "match": "?",
+                      "value": "[take(field('name'), 1)]"
+                    },
+                    {
+                      "match": "##",
+                      "value": "[skip(field('name'), sub(length(field('name')), 2))]"
+                    },
+                    {
+                      "notEquals": "00",
+                      "value": "[skip(field('name'), sub(length(field('name')), 2))]"
+                    },
+                    {
+                      "lessOrEquals": 12,
+                      "value": "[length(field('name'))]"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom"
+  },
+  "type": "Microsoft.Authorization/policyDefinitions"
+}
