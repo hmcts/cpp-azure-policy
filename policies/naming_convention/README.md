@@ -30,8 +30,15 @@ Example: `pgsql-dev01-hearing-01` is the first PostgreSQL flexible server for th
 | Non-live | `ste`, `ste01`–`ste99`, `dev`, `dev01`–`dev99`, `sit`, `sit01`, `nft`, `nft01`, `mdv` (hub), `nl` (tenant-wide) |
 | Live | `prp`, `prp01`, `prd`, `prd01`, `prx`, `prx01`, `mpd` (hub), `lv` (tenant-wide) |
 
-The policy definition allows every code. Each assignment narrows the list to its own tenant. A new stack or layer
-must be added to the central register and to `allowedScopes` before you deploy it.
+The policy definition holds no codes. Each assignment **must** pass its own tenant's codes in `allowedScopes` and
+`multiStackLayers`, and Azure rejects an assignment that leaves them out. For example, the nonlive assignment passes:
+
+```json
+"allowedScopes": { "value": ["ste", "dev", "sit", "sit01", "nft", "nft01", "mdv", "nl"] },
+"multiStackLayers": { "value": ["ste", "dev"] }
+```
+
+A new stack or layer must be added to the central register and to the assignment's `allowedScopes` before you deploy it.
 
 ## Other formats
 

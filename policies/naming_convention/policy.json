@@ -19,26 +19,8 @@
         "type": "Array"
       },
       "allowedScopes": {
-        "defaultValue": [
-          "ste",
-          "dev",
-          "sit",
-          "sit01",
-          "nft",
-          "nft01",
-          "mdv",
-          "nl",
-          "prp",
-          "prp01",
-          "prd",
-          "prd01",
-          "prx",
-          "prx01",
-          "mpd",
-          "lv"
-        ],
         "metadata": {
-          "description": "Approved layer codes and allocated stack IDs from the central register (e.g. dev, sit01, mdv, nl).",
+          "description": "The tenant's approved layer codes and allocated stack IDs from the central register (section 3).",
           "displayName": "Approved layer/stack codes"
         },
         "type": "Array"
@@ -82,12 +64,8 @@
         "type": "Array"
       },
       "multiStackLayers": {
-        "defaultValue": [
-          "ste",
-          "dev"
-        ],
         "metadata": {
-          "description": "Layers whose stacks are allocated as <layer>01-<layer>99 (e.g. ste, dev).",
+          "description": "Layers whose stacks are allocated as <layer>01-<layer>99. Use [] if the tenant has none.",
           "displayName": "Layers with numbered stacks"
         },
         "type": "Array"

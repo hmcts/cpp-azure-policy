@@ -77,11 +77,6 @@ COMPACT_RULES = {
     "Microsoft.Compute/galleries": "gal",
 }
 
-# Section 3. Unnumbered codes are layer-level, hub or tenant-wide scopes.
-ALL_SCOPES = ["ste", "dev", "sit", "sit01", "nft", "nft01", "mdv", "nl",
-              "prp", "prp01", "prd", "prd01", "prx", "prx01", "mpd", "lv"]
-MULTI_STACK_LAYERS = ["ste", "dev"]
-
 RESERVED_SUBNETS = ["AzureBastionSubnet", "AzureFirewallSubnet", "AzureFirewallManagementSubnet",
                     "GatewaySubnet", "RouteServerSubnet"]
 
@@ -248,17 +243,17 @@ parameters = {
         "metadata": {"displayName": "Standard format resource types",
                      "description": "Resource types using <abbreviation>-<layer[stack]>-<role>-<instance>, their approved abbreviation(s), and whether the globally-unique suffix (-xxx) is allowed."},
     },
+    # No defaults: each assignment must supply its own tenant's codes (section 3),
+    # so the policy fails closed if an assignment forgets them.
     "allowedScopes": {
         "type": "Array",
-        "defaultValue": ALL_SCOPES,
         "metadata": {"displayName": "Approved layer/stack codes",
-                     "description": "Approved layer codes and allocated stack IDs from the central register (e.g. dev, sit01, mdv, nl)."},
+                     "description": "The tenant's approved layer codes and allocated stack IDs from the central register (section 3)."},
     },
     "multiStackLayers": {
         "type": "Array",
-        "defaultValue": MULTI_STACK_LAYERS,
         "metadata": {"displayName": "Layers with numbered stacks",
-                     "description": "Layers whose stacks are allocated as <layer>01-<layer>99 (e.g. ste, dev)."},
+                     "description": "Layers whose stacks are allocated as <layer>01-<layer>99. Use [] if the tenant has none."},
     },
     "allowedRoles": {
         "type": "Array",
